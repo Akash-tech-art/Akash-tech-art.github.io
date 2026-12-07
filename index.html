@@ -370,7 +370,7 @@ const UA=navigator.userAgent||"",INAPP=/Instagram|FBAN|FBAV|FB_IAB/i.test(UA),AN
 function appUrl(u){return "intent://"+u.replace(/^https:\/\//,"")+"#Intent;scheme=https;package=com.myntra.android;S.browser_fallback_url="+encodeURIComponent(u)+";end"}
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href^="https://www.myntra.com"]');if(!a)return;
   /* plain affiliate link: Myntra app via intent opened only the home page, so keep the direct product URL */},true);
-if(INAPP&&IOS){const b=document.createElement("div");b.className="iab";b.innerHTML='Myntra <b>app</b> mein kholne ke liye: upar <b>•••</b> dabao → <b>Open in external browser</b>';document.body.prepend(b)}
+if(INAPP){const b=document.createElement("div");b.className="iab";b.innerHTML=IOS?'Myntra <b>app</b> mein kharidne ke liye: upar <b>•••</b> → <b>Open in external browser</b>':'Myntra <b>app</b> mein kharidne ke liye: upar <b>⋮</b> → <b>Open in Chrome</b>';document.body.prepend(b)}
 addEventListener("hashchange",route);addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
 setInterval(tick,30000);route();tick();
 </script>
