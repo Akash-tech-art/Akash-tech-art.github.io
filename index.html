@@ -66,7 +66,7 @@
           <span class="hidden sm:inline">Saved</span>
           <span id="saved-count" class="bg-[#161616] text-white text-[10px] font-black rounded-full px-1.5 py-0.5 leading-none">0</span>
         </button>
-        <button id="btn-open-studio" type="button" class="flex items-center gap-1.5 bg-[#161616] hover:bg-[#E33745] text-white border-2 border-[#161616] rounded-xl px-3 py-1.5 text-xs font-extrabold transition">
+        <button id="btn-open-studio" type="button" class="hidden items-center gap-1.5 bg-[#161616] hover:bg-[#E33745] text-white border-2 border-[#161616] rounded-xl px-3 py-1.5 text-xs font-extrabold transition">
           <i data-lucide="plus-circle" class="w-4 h-4"></i>
           <span class="hidden sm:inline">Add Link</span>
           <span class="sm:hidden">Add</span>
@@ -86,7 +86,7 @@
         <span class="marker-hl">BUDGET FINDS</span><br />WORTH BUYING.
       </h1>
       <p class="script-note text-base sm:text-lg text-neutral-700 mt-2">
-        Trendy Gen-Z steals starting ₹471 — sorted by deal, category &amp; reel.
+        Trendy Gen-Z steals from ₹208 — sorted by deal, category &amp; reel.
       </p>
 
       <!-- Instant Search Bar -->
@@ -180,9 +180,10 @@
       </div>
       <div id="product-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"></div>
       <div id="empty-state" class="hidden bg-white border-2 border-[#161616] rounded-2xl p-8 text-center slab-shadow-sm">
-        <p class="text-lg font-black uppercase">No matching finds yet</p>
-        <p class="text-xs text-neutral-600 font-semibold mt-1">Try another filter or add your first link for this platform in Creator Studio.</p>
-        <button id="btn-empty-add" type="button" class="mt-4 bg-[#161616] text-white text-xs font-black uppercase px-4 py-2.5 rounded-xl">+ Add Product Link</button>
+        <p class="text-lg font-black uppercase">Picks dropping soon 🔥</p>
+        <p class="text-xs text-neutral-600 font-semibold mt-1">Is section ke deals jaldi aa rahe hain. Tab tak ye Myntra steals dekho.</p>
+        <button id="btn-empty-shop" type="button" class="mt-4 bg-[#161616] text-white text-xs font-black uppercase px-4 py-2.5 rounded-xl">See all deals →</button>
+        <button id="btn-empty-add" type="button" class="hidden mt-2 mx-auto bg-white border-2 border-[#161616] text-[#161616] text-xs font-black uppercase px-4 py-2 rounded-xl">+ Add Product Link</button>
       </div>
     </section>
 
@@ -406,7 +407,7 @@
            </div>`;
       const topBadge = isDealCard
         ? `<span class="absolute top-2 left-2 bg-[#E33745] text-white text-[9px] sm:text-[10px] font-black px-2 py-0.5 rounded-md">DEAL OF THE DAY</span>`
-        : `<span class="absolute top-2 left-2 bg-[#161616] text-[#FDD23C] text-[9px] sm:text-[10px] font-black px-2 py-0.5 rounded-md">${p.code}</span>`;
+        : "";
       return `
         <article class="bg-white border-2 border-[#161616] rounded-2xl overflow-hidden slab-shadow-sm card-lift flex flex-col">
           <div class="relative aspect-[3/4] w-full bg-[#F2ECE2] overflow-hidden">
@@ -427,10 +428,10 @@
               <h3 class="text-xs sm:text-[13px] font-extrabold leading-snug mt-1 line-clamp-2">${p.name}</h3>
             </div>
             <div>
-              <div class="flex items-baseline gap-1.5 flex-wrap">
+              <div class="flex items-baseline gap-1.5 flex-wrap min-h-[22px]">
                 <span class="text-sm sm:text-base font-black text-[#161616]">${fmtINR(p.price)}</span>
                 ${p.mrp > p.price ? `<span class="text-[11px] text-neutral-400 line-through font-semibold">${fmtINR(p.mrp)}</span>` : ""}
-                ${off > 0 ? `<span class="text-[10px] font-black text-[#1F9B55] bg-[#1F9B55]/10 px-1.5 py-0.5 rounded">${off}% OFF</span>` : ""}
+                ${off > 0 ? `<span class="text-[10px] font-black text-[#1F9B55] bg-[#1F9B55]/10 px-1.5 py-0.5 rounded">${off}% OFF</span>` : `<span class="text-[10px] font-black text-[#161616] bg-[#FDD23C]/60 px-1.5 py-0.5 rounded">BRAND PICK</span>`}
               </div>
               <a href="${p.url}" target="_blank" rel="noopener noreferrer"
                 class="mt-2.5 w-full flex items-center justify-center gap-1.5 bg-[#161616] hover:bg-[#E33745] text-white text-[11px] font-black uppercase py-2 rounded-xl transition">
@@ -622,7 +623,7 @@
         <div class="bg-white border-2 border-[#161616] rounded-2xl p-3 flex items-center gap-3">
           <img src="${p.img}" alt="" class="w-16 h-20 rounded-xl object-cover bg-[#F2ECE2] shrink-0" />
           <div class="min-w-0 flex-1">
-            <span class="text-[10px] font-black uppercase text-neutral-500">${p.code} · ${p.category}</span>
+            <span class="text-[10px] font-black uppercase text-neutral-500">${p.category}</span>
             <p class="text-xs sm:text-sm font-extrabold leading-snug">${p.name}</p>
             <div class="flex items-center gap-2 mt-1">
               <span class="text-sm font-black">${fmtINR(p.price)}</span>
@@ -994,6 +995,14 @@
     const openStudio = () => document.getElementById("studio-modal").classList.remove("hidden");
     document.getElementById("btn-open-studio").addEventListener("click", openStudio);
     document.getElementById("btn-empty-add").addEventListener("click", openStudio);
+    document.getElementById("btn-empty-shop").addEventListener("click", () => document.getElementById("btn-reset-filters").click());
+    // Creator Studio only for the owner: open the store with ?studio=1
+    if (new URLSearchParams(location.search).has("studio")) {
+      const sb = document.getElementById("btn-open-studio");
+      sb.classList.remove("hidden"); sb.classList.add("flex");
+      const eb = document.getElementById("btn-empty-add");
+      eb.classList.remove("hidden"); eb.classList.add("block");
+    }
     document.getElementById("btn-close-studio").addEventListener("click", () => document.getElementById("studio-modal").classList.add("hidden"));
     document.getElementById("studio-modal").addEventListener("click", e => {
       if (e.target.id === "studio-modal") e.target.classList.add("hidden");
