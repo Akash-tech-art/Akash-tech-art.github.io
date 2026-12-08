@@ -368,8 +368,10 @@ function go(h){if(h==="swipe")SW={list:[],i:0};location.hash=h;if(!h){history.re
 /* open Myntra APP from Instagram/FB in-app browser (Android) */
 const UA=navigator.userAgent||"",INAPP=/Instagram|FBAN|FBAV|FB_IAB/i.test(UA),ANDROID=/Android/i.test(UA),IOS=/iPhone|iPad|iPod/i.test(UA);
 function appUrl(u){return "intent://"+u.replace(/^https:\/\//,"")+"#Intent;scheme=https;package=com.myntra.android;S.browser_fallback_url="+encodeURIComponent(u)+";end"}
-document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href^="https://www.myntra.com"]');if(!a)return;
-  /* plain affiliate link: Myntra app via intent opened only the home page, so keep the direct product URL */},true);
+/* Android in Instagram/FB: hand the exact GlamClan URL to Android like a DM button does (test v5 option A: opens the product in the Myntra app). iPhone keeps the open-in-browser banner. */
+function viewIntent(u){return "intent://"+u.replace(/^https:\/\//,"")+"#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url="+encodeURIComponent(u)+";end"}
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href^="https://www.myntra.com"]');if(!a||!INAPP||!ANDROID)return;
+  e.preventDefault();location.href=viewIntent(a.href)},true);
 if(INAPP){const b=document.createElement("div");b.className="iab";b.innerHTML=IOS?'Myntra <b>app</b> mein kharidne ke liye: upar <b>•••</b> → <b>Open in external browser</b>':'Myntra <b>app</b> mein kharidne ke liye: upar <b>⋮</b> → <b>Open in Chrome</b>';document.body.prepend(b)}
 addEventListener("hashchange",route);addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
 setInterval(tick,30000);route();tick();
