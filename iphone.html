@@ -20,8 +20,16 @@ h1{font-size:34px;line-height:1.05;letter-spacing:-1px;margin:22px 0 6px;text-al
 <a class="go" id="go" href="https://www.myntra.com/mailers/jackets/roadster/roadster-women-black-solid-puffer-jacket/5392142/buy?utm_source=ugc_affiliate&amp;utm_medium=social_share_pdp&amp;utm_campaign=p1vsoqSGpBwjnO6D&amp;shared=true&amp;affiliate_id=p1vsoqSGpBwjnO6D">Myntra app mein dekho →</a></div></div>
 <p class="hint" id="h">Instagram se khola hai? Button dabao, Safari khulega. Wahan button ek baar aur dabana.</p>
 <script>
-var IOS=/iPhone|iPad|iPod/i.test(navigator.userAgent),go=document.getElementById("go");
-if(location.hash==="#safari"){document.getElementById("t").innerHTML='Bas ek tap aur<i>aur loot tumhari.</i>';document.getElementById("s").textContent="Ab button dabao, Myntra app mein khulega.";document.getElementById("h").textContent="App nahi khula? Batana zaroor, website khuli ya kuch nahi hua.";}
-else if(IOS&&/Instagram|FBAN|FBAV/i.test(navigator.userAgent)){go.href="x-safari-https://akash-tech-art.github.io/iphone.html#safari";}
-else{document.getElementById("h").textContent="App nahi khula? Batana zaroor, website khuli ya kuch nahi hua.";}
+var UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/i.test(UA),AND=/Android/i.test(UA),INAPP=/Instagram|FBAN|FBAV|FB_IAB/i.test(UA),go=document.getElementById("go"),U=go.href,h=document.getElementById("h");
+var SAFE=location.hash==="#safari";
+if(SAFE){document.getElementById("t").innerHTML='Bas ek tap aur<i>aur loot tumhari.</i>';document.getElementById("s").textContent="Ab button dabao, Myntra app mein khulega.";}
+if(!(INAPP&&IOS))h.textContent="App nahi khula? Batana zaroor, website khuli ya kuch nahi hua.";
+else h.innerHTML="Button se Safari nahi khula? Upar right mein <b>\u2022\u2022\u2022</b> dabao, phir <b>Open in external browser</b>.";
+go.addEventListener("click",function(e){
+  if(INAPP&&AND){e.preventDefault();location.href="intent://"+U.replace(/^https:\/\//,"")+"#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url="+encodeURIComponent(U)+";end";return;}
+  if(INAPP&&IOS&&!SAFE){e.preventDefault();var left=false;
+    document.addEventListener("visibilitychange",function(){if(document.hidden)left=true;});
+    location.href="x-safari-https://akash-tech-art.github.io/iphone.html#safari";
+    setTimeout(function(){if(!left&&!document.hidden){h.innerHTML="Safari nahi khula, isliye seedha Myntra khol rahe hain. App ke liye upar <b>\u2022\u2022\u2022</b> \u2192 <b>Open in external browser</b>.";location.href=U;}},1500);}
+});
 </script></body></html>
