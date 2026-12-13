@@ -2603,7 +2603,14 @@
       "badge": "EORS STEAL",
       "url": "https://www.myntra.com/mailers/jeans/highlander/highlander-men-straight-fit-mid-rise-stretchable-jeans/25395120/buy?utm_source=ugc_affiliate&utm_medium=social_share_pdp&utm_campaign=p1vsoqSGpBwjnO6D&shared=true&affiliate_id=p1vsoqSGpBwjnO6D",
       "img": "assets/products/P12.webp",
-      "aestheticScore": 67.75
+      "aestheticScore": 67.75,
+      "alts": [
+        {
+          "platform": "Flipkart",
+          "url": "https://dl.flipkart.com/dl/highlander-straight-fit-men-blue-jeans/p/itm8d2134dd37dbd?pid=JEAGVYQPQ47N4QCK&marketplace=FLIPKART&affid=inf_9495e899-5299-4c72-8583-e6a1ca693545",
+          "price": 571
+        }
+      ]
     },
     {
       "id": "SKU_24030490",
@@ -3307,7 +3314,14 @@
       "badge": "EORS STEAL",
       "url": "https://www.myntra.com/mailers/jeans/levis/levis-men-505-straight-fit-stretchable-jeans/38662779/buy?utm_source=ugc_affiliate&utm_medium=social_share_pdp&utm_campaign=p1vsoqSGpBwjnO6D&shared=true&affiliate_id=p1vsoqSGpBwjnO6D",
       "img": "assets/products/P34.webp",
-      "aestheticScore": 57.5
+      "aestheticScore": 57.5,
+      "alts": [
+        {
+          "platform": "Flipkart",
+          "url": "https://dl.flipkart.com/dl/levi-s-505-straight-fit-men-blue-jeans/p/itm40a0879110cd9?pid=JEAHDVZK4K3VAWN8&marketplace=FLIPKART&affid=inf_9495e899-5299-4c72-8583-e6a1ca693545",
+          "price": 958
+        }
+      ]
     },
     {
       "id": "SKU_16877398",
@@ -5575,7 +5589,14 @@
       "badge": "FLIPKART PICK",
       "url": "https://dl.flipkart.com/dl/highlander-straight-fit-men-blue-jeans/p/itm8d2134dd37dbd?pid=JEAGVYQPQ47N4QCK&marketplace=FLIPKART&affid=inf_9495e899-5299-4c72-8583-e6a1ca693545",
       "img": "https://rukminim2.flixcart.com/image/1000/1340/xif0q/jean/b/o/p/-original-imah7trjvkey3rgf.jpeg?q=60",
-      "aestheticScore": 60
+      "aestheticScore": 60,
+      "alts": [
+        {
+          "platform": "Myntra",
+          "url": "https://www.myntra.com/mailers/jeans/highlander/highlander-men-straight-fit-mid-rise-stretchable-jeans/25395120/buy?utm_source=ugc_affiliate&utm_medium=social_share_pdp&utm_campaign=p1vsoqSGpBwjnO6D&shared=true&affiliate_id=p1vsoqSGpBwjnO6D",
+          "price": 594
+        }
+      ]
     },
     {
       "id": "FK_JEAHGDFVGSHACVFP",
@@ -5838,7 +5859,14 @@
       "badge": "FLIPKART PICK",
       "url": "https://dl.flipkart.com/dl/levi-s-505-straight-fit-men-blue-jeans/p/itm40a0879110cd9?pid=JEAHDVZK4K3VAWN8&marketplace=FLIPKART&affid=inf_9495e899-5299-4c72-8583-e6a1ca693545",
       "img": "https://rukminim2.flixcart.com/image/1000/1340/xif0q/jean/q/f/z/-original-imahfwv7juhev9ae.jpeg?q=60",
-      "aestheticScore": 60
+      "aestheticScore": 60,
+      "alts": [
+        {
+          "platform": "Myntra",
+          "url": "https://www.myntra.com/mailers/jeans/levis/levis-men-505-straight-fit-stretchable-jeans/38662779/buy?utm_source=ugc_affiliate&utm_medium=social_share_pdp&utm_campaign=p1vsoqSGpBwjnO6D&shared=true&affiliate_id=p1vsoqSGpBwjnO6D",
+          "price": 1239
+        }
+      ]
     },
     {
       "id": "FK_JEAHMARYAJYNCZ3S",
